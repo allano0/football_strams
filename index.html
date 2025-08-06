@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Football Stream | Forou.tech</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>⚽ Football Live Stream</h1>
+    <p>Watch your favorite matches live. Powered by <a href="https://forou.tech" target="_blank">Forou.tech</a></p>
+  </header>
+
+  <main>
+    <section class="input-box">
+      <input
+        type="url"
+        id="streamUrl"
+        placeholder="Paste stream URL (e.g. https://givemereddit.org/soccer/arsenal.html)" />
+      <button onclick="loadStream()">▶ Load Match</button>
+    </section>
+
+    <section class="stream-box" id="streamContainer">
+      <div class="placeholder">
+        <h2>🎮 Ready to Stream</h2>
+        <p>Paste your match link above to begin watching.</p>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>About This App</h2>
+      <p>
+        This web app lets you stream football matches by providing your own stream links.
+        No content is hosted or stored on our servers.
+      </p>
+      <p>
+        Built by <a href="https://forou.tech" target="_blank">Forou.tech</a> — experts in mobile apps, automation, and smart digital solutions for modern businesses.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Forou.tech — All Rights Reserved</p>
+    <p class="disclaimer">⚠️ We do not host or control any external content. You are responsible for the links you load.</p>
+  </footer>
+
+  <script>
+    function loadStream() {
+      const url = document.getElementById("streamUrl").value.trim();
+      const container = document.getElementById("streamContainer");
+
+      if (!url || !url.startsWith('http')) {
+        alert("Please enter a valid stream URL (starting with http/https).");
+        return;
+      }
+
+      container.innerHTML = `
+        <iframe 
+          src="${url}"
+          allowfullscreen
+          scrolling="no"
+          allowtransparency="true">
+        </iframe>
+      `;
+    }
+  </script>
+</body>
+</html>
